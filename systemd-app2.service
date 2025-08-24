@@ -1,0 +1,14 @@
+[Unit]
+Description=Streamlit App 2 (port 8502)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/ubuntu/streamlit-2apps
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/ubuntu/streamlit-2apps/.venv/bin/streamlit run /home/ubuntu/streamlit-2apps/app2.py --server.address=127.0.0.1 --server.port=8502 --server.baseUrlPath=/app2 --server.fileWatcherType=none
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
